@@ -62,7 +62,7 @@ que le firmware ne la gérait pas. L'API, elle, fonctionne très bien.
 Le script [`scripts/awox-light.sh`](scripts/awox-light.sh) enveloppe tout ça :
 
 ```bash
-export AWOX_IP=192.168.1.50      # ou n'importe quelle adresse joignable
+export AWOX_IP=192.0.2.50      # ou n'importe quelle adresse joignable
 ./scripts/awox-light.sh status
 ./scripts/awox-light.sh on
 ./scripts/awox-light.sh bright 40
@@ -117,17 +117,17 @@ timeout.
 ```yaml
 rest_command:
   awox_light_on:
-    url: "http://192.168.1.50:34000/Light/Capability/SwitchPower.json"
+    url: "http://192.0.2.50:34000/Light/Capability/SwitchPower.json"
     method: POST
     content_type: "application/json"
     payload: '{"state":true}'
   awox_light_off:
-    url: "http://192.168.1.50:34000/Light/Capability/SwitchPower.json"
+    url: "http://192.0.2.50:34000/Light/Capability/SwitchPower.json"
     method: POST
     content_type: "application/json"
     payload: '{"state":false}'
   awox_brightness:
-    url: "http://192.168.1.50:34000/Light/Capability/WhiteBrightness.json"
+    url: "http://192.0.2.50:34000/Light/Capability/WhiteBrightness.json"
     method: POST
     content_type: "application/json"
     payload: '{"brightness":{{ brightness }}}'

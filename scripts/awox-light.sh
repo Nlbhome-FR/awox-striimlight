@@ -3,10 +3,10 @@
 # via son API REST sur le port 34000.
 #
 # Usage :
-#   AWOX_IP=192.168.1.50 ./awox-light.sh status
-#   AWOX_IP=192.168.1.50 ./awox-light.sh on
-#   AWOX_IP=192.168.1.50 ./awox-light.sh off
-#   AWOX_IP=192.168.1.50 ./awox-light.sh bright 40
+#   AWOX_IP=192.0.2.50 ./awox-light.sh status
+#   AWOX_IP=192.0.2.50 ./awox-light.sh on
+#   AWOX_IP=192.0.2.50 ./awox-light.sh off
+#   AWOX_IP=192.0.2.50 ./awox-light.sh bright 40
 #
 # Aucune adresse par défaut : donnez celle de VOTRE lampe, et posez une
 # réservation DHCP sur son adresse MAC pour qu'elle ne change pas.
@@ -14,7 +14,7 @@ set -eu
 
 if [ -z "${AWOX_IP:-}" ]; then
   echo "ERREUR: renseignez AWOX_IP (adresse de la lampe sur le reseau local)." >&2
-  echo "        exemple: AWOX_IP=192.168.1.50 $0 status" >&2
+  echo "        exemple: AWOX_IP=192.0.2.50 $0 status" >&2
   exit 2
 fi
 
